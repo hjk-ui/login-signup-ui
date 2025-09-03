@@ -12,10 +12,10 @@ class ProfilePage extends GetView<ProfileController> {
     return Obx(() {
       return Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.white,
-          title: Text(controller.user.value?.username ?? 'Profile',),
+          backgroundColor: Colors.black,
+          title: Text(controller.user.value?.username ?? 'Profile',style: TextStyle(color: Colors.orange),),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.black,
         body: Padding(
           padding: const EdgeInsets.all(8),
           child: SafeArea(
@@ -52,7 +52,7 @@ Widget _buildProfileHeader(ProfileController controller) {
           const SizedBox(height: 10),
           Text(
             user.username,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color: Colors.orange),
           ),
           Text(user.bio),
           const SizedBox(height: 10),

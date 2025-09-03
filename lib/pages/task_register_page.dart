@@ -9,89 +9,88 @@ class TaskRegisterPage extends StatelessWidget {
 
   final _formKey = GlobalKey<FormState>();
   final nameController = TextEditingController();
-  final descriptionController = TextEditingController();
   final projectController = TextEditingController();
-  final detailController = TextEditingController();
-
-  TaskRegisterPage({super.key});
+  TaskRegisterPage({super.key });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Task Registration")),
+      backgroundColor: Colors.black12,
+      appBar: AppBar(
+        title: const Text("Task Registration",style: TextStyle(color: Colors.orange,fontSize: 32),),
+        backgroundColor: Colors.black,
+      ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: TextFormField(
-                  controller: nameController,
-                  decoration: const InputDecoration(
-                    labelText: "Name",
-                    icon: Icon(Icons.person),
-                  ),
-                  validator: (val) => val!.isEmpty ? "Enter Name" : null,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: TextFormField(
-                  controller: descriptionController,
-                  decoration: const InputDecoration(
-                    labelText: "Description",
-                    icon: Icon(Icons.description,),
-                  ),
-                  validator: (val) => val!.isEmpty ? "Enter description" : null,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: TextFormField(
-                  controller: projectController,
-                  decoration: const InputDecoration(
-                    labelText: "Project",
-                    icon: Icon(Icons.panorama_photosphere),
-                  ),
-                  validator: (val) => val!.isEmpty ? "Enter Project" : null,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: TextFormField(
-                  controller: detailController,
-                  decoration: const InputDecoration(
-                    labelText: "Detail",
-                    icon: Icon(Icons.details),
-                  ),
-                  validator: (val) => val!.isEmpty ? "Enter Project" : null,
-                ),
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(style: ElevatedButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: Colors.blue,
-                shadowColor: Colors.lightBlue,
-                elevation: 8,
-              ),
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    controller.addTask(
-                      Task(
-                        name: nameController.text,
-                        description: descriptionController.text,
-                        project: projectController.text,
-                        detail: detailController.text,
+          child: Center(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: TextFormField(
+                    style: TextStyle(color: Colors.orange,height: 2),
+                    controller: nameController,
+                    decoration: const InputDecoration(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.orange)
                       ),
-                    );
-                    Get.to(() => TaskPage());
-                  }
-                },
-                child: const Text("Submit",style: TextStyle(color: Colors.black),),
-              ),
-            ],
+                      labelText: "Name",
+                      labelStyle: TextStyle(color: Colors.orange,fontSize: 20),
+                      icon: Icon(Icons.person, color: Colors.orange, size: 30),
+                    ),
+                    validator: (val) => val!.isEmpty ? "Enter Name" : null,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: TextFormField(
+                    style: TextStyle(color: Colors.orange,height: 2),
+                    controller: projectController,
+                    decoration: const InputDecoration(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.orange)
+                      ),
+                      labelText: "Project",
+                      labelStyle: TextStyle(color: Colors.orange,fontSize: 20),
+                      icon: Icon(
+                        Icons.panorama_photosphere,
+                        color: Colors.orange,
+                        size: 30,
+                      ),
+                    ),
+                    validator: (val) => val!.isEmpty ? "Enter Project" : null,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.orange,
+                    shadowColor: Colors.orange,
+                    elevation: 8,
+                  ),
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      controller.addTask(
+                        Task(
+                          name: nameController.text,
+                          project: projectController.text,
+                        ) as String,
+                      );
+                      Get.to(() => TaskPage());
+                      nameController.clear();
+                      projectController.clear();
+                    }
+                  },
+                  child: const Text(
+                    "Submit",
+                    style: TextStyle(color: Colors.black),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -1,13 +1,15 @@
+import 'package:get/get.dart';
 class Task {
   String name;
-  String description;
   String project;
-  String detail;
-
   Task({
     required this.name,
-    required this.description,
     required this.project,
-    required this.detail,
   });
+  factory Task.new_task({required String project}) {
+    return Task(
+      project: project, name: 'name',
+    );
+  }
+
 }

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:login/constants/routes.dart';
+ import 'package:login/constants/routes.dart';
 import 'controllers/dashborad_controller.dart';
 
 class DashboardPage extends GetView<DashboradController> {
-  const DashboardPage({super.key});
-
+   const DashboardPage({super.key});
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(DashboradController());
@@ -216,7 +215,7 @@ class DashboardPage extends GetView<DashboradController> {
           },
           child: IconButton(
             onPressed: () {
-              Get.toNamed(Routes.taskRegisterPage);
+              Get.toNamed(Routes.taskPage);
             },
             icon: Icon(Icons.add, color: Colors.orange, size: 35),
           ),
