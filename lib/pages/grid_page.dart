@@ -8,19 +8,22 @@ class GridPage extends GetView<GridController> {
   Widget build(BuildContext context) {
     final GridController gridController = Get.put(GridController());
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       appBar: AppBar(
-        title: Text('Grid page'),
-        backgroundColor: Colors.white,
+        title: Text(
+          'Grid page',
+          style: TextStyle(color: Colors.orange, fontSize: 32),
+        ),
+        backgroundColor: Colors.black,
         automaticallyImplyLeading: false,
       ),
       body: Obx(
         () => Padding(
-          padding: EdgeInsets.all(1),
+          padding: EdgeInsets.all(3),
           child: GridView.builder(
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              crossAxisSpacing: 2,
+              crossAxisSpacing: 3,
               mainAxisSpacing: 3,
             ),
 
@@ -32,7 +35,7 @@ class GridPage extends GetView<GridController> {
                 child: Column(
                   children: [
                     Expanded(
-                      child: Image.network(item.imageUrl, fit: BoxFit.cover),
+                      child: Image.network(item.imageUrl,),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(2.0),

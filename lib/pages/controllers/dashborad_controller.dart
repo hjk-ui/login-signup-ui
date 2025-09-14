@@ -22,7 +22,7 @@ class DashboradController extends GetxController {
     return DateTime(year, month + 1, 0).day;
   }
 
-  final userName = " Hey! Mr.Fugazi".obs;
+  RxString  userName = " Hey! Mr.Fugazi".obs;
   final bio ="Ready to conquer today".obs;
   final consumed = 1456.obs;
   final remaining = 2875.obs;

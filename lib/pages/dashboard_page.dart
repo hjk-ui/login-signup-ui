@@ -55,14 +55,15 @@ class DashboardPage extends GetView<DashboradController> {
                     horizontal: 16,
                     vertical: 8,
                   ),
+
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: List.generate(controller.daysInMonth, (index) {
                         final today = DateTime.now().day;
                         return Container(
-                          margin: const EdgeInsets.all(2),
-                          padding: const EdgeInsets.all(16.0),
+                          margin: const EdgeInsets.all(3),
+                          padding: const EdgeInsets.all(15.0),
                           decoration: BoxDecoration(
                             color: index + 1 == today
                                 ? Colors.orange

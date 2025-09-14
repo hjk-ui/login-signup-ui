@@ -1,25 +1,26 @@
 import 'package:get/get.dart';
 import '../models/task_model.dart';
-class TaskController extends GetxController {
-  RxList tasks= <Task>[].obs;
 
-  void addTask( String project) {
-    tasks.add(Task.new_task( project: project));
+class TaskController extends GetxController {
+  RxList<Task> tasks = <Task>[].obs;
+
+  void addTask(Task task) {
+    tasks.add(task);
   }
 
-  void updateTask( String newName, String newProject) {
-    final index = tasks.indexWhere((task) => task.name == newName);
-    if (index != -1) {
+  void updateTask(int index, String newName, String newProject) {
+    if (index >= 0 && index < tasks.length) {
       tasks[index].name = newName;
       tasks[index].project = newProject;
       tasks.refresh();
     }
   }
 
-
-  void deleteTasks(String name){
-    tasks.removeWhere((tasks)=>tasks.name==name);
-    tasks.refresh();
+  void deleteTask(int index) {
+    if (index >= 0 && index < tasks.length) {
+      tasks.removeAt(index);
+      tasks.refresh();
+    }
   }
+}
 
-  }

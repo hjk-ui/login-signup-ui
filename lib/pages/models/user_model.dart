@@ -8,8 +8,9 @@ class User {
   final RxInt followers;
   final int following;
   final RxBool isFollowed;
+  final int posts;
 
-  User({
+  User(this.posts, {
     required this.id,
     required this.username,
     required this.fullName,

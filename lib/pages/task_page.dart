@@ -3,15 +3,10 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:get/get.dart';
 import 'package:login/constants/routes.dart';
 import 'package:login/pages/controllers/task_controller.dart';
-import 'package:login/pages/models/task_model.dart';
 import 'package:login/pages/task_register_page.dart';
-
 class TaskPage extends StatelessWidget {
  final TaskController controller = Get.find();
   TaskPage({super.key});
-
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,9 +47,10 @@ class TaskPage extends StatelessWidget {
                   children: [
                     SlidableAction(
                       onPressed: (context) {
-                       Get.to(()=>TaskRegisterPage(),arguments:task);
-                    //  Get.to(TaskRegisterPage(Task: task.name));
-                      //  controller.editTask(task.name , task.name);
+                        Get.to(() => TaskRegisterPage(), arguments: {
+                          "task": task,
+                          "index": index,
+                        });
                       },
                       backgroundColor: Colors.black,
                       foregroundColor: Colors.orange,
@@ -63,13 +59,14 @@ class TaskPage extends StatelessWidget {
                     ),
                     SlidableAction(
                       onPressed: (context) {
-                        Get.find<TaskController>().deleteTasks(task.name);
+                        controller.deleteTask(index);
                       },
                       backgroundColor: Colors.black,
                       foregroundColor: Colors.orange,
                       icon: Icons.delete,
                       label: 'Delete',
                     ),
+
                   ],
                 ),
                 child: Padding(
